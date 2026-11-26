@@ -1,6 +1,6 @@
 # Upstream internal-origin backport
 
-Image revision: 3.11.7-r1. Base: official Postfix 3.11.7.
+Image revision: 3.11.8-r1. Base: official Postfix 3.11.8.
 
 ## Source and scope
 
@@ -13,8 +13,8 @@ http://ftp.porcupine.org/mirrors/postfix-release/experimental/postfix-3.12-20260
 SHA-256: `b72082fcbaf36dae65ce7220e619200c50171920810a36ab79defa94ff8068fa`.
 
 Stable base archive SHA-256:
-`a2f3242345753448072177fae83c322a403c9263696996406201145dab8e8625`.
-Re-downloaded and checked on 2026-09-16: this stable archive contains no
+`244bca208c86f678ad0a72ff1f744ec8ef922ccf3310851f6c992ff44bb5b4ff`.
+Re-downloaded and checked on 2026-11-26: this stable archive contains no
 `postfix_internal_origin` feature. The earlier 2026-09-11 mail described patch
 applicability to 3.11, not inclusion in stable 3.11.7.
 
@@ -23,10 +23,12 @@ mapping, post_mail source-class propagation, Milter evaluation/default macro,
 upstream origin regression fixtures, author credit and feature documentation.
 Unrelated 3.12 TLS, parser, test-framework and configuration changes are excluded.
 Build-list/context adaptations integrate those exact upstream feature blocks
-with the stable 3.11.7 layout. The patch header records the extraction details.
+with the stable 3.11.8 layout. The patch header records the extraction details.
 Upstream documentation's “Postfix >= 3.12” wording remains intact: availability
-on 3.11.7-r1 is specific to this explicitly identified backport.
+on 3.11.8-r1 is specific to this explicitly identified backport.
 
+Both patch series apply to 3.11.8 without fuzz or conflicts. The internal-origin
+patch only updates target metadata; its implementation is unchanged.
 The separate SASL EXTERNAL / CRL patch is unchanged. The two old downstream
 DSN-origin patches and their special bounce-posting function are removed.
 No alias from the new macro to the old macro is provided.

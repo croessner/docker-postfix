@@ -80,7 +80,7 @@ The image is built in two stages:
 
 Current pinned defaults in this repository:
 
-- Postfix `3.11.7`
+- Postfix `3.11.8`
 - `libtlsrpt` `0.5.0`
 - Alpine `3.24`
 
@@ -121,9 +121,9 @@ To pin an explicit upstream release:
 
 ```bash
 docker build \
-  --build-arg POSTFIX_VERSION=3.11.7 \
-  --build-arg POSTFIX_SHA256=a2f3242345753448072177fae83c322a403c9263696996406201145dab8e8625 \
-  -t postfix:3.11.7 .
+  --build-arg POSTFIX_VERSION=3.11.8 \
+  --build-arg POSTFIX_SHA256=244bca208c86f678ad0a72ff1f744ec8ef922ccf3310851f6c992ff44bb5b4ff \
+  -t postfix:3.11.8 .
 ```
 
 Multi-arch build with `buildx`:
@@ -131,9 +131,9 @@ Multi-arch build with `buildx`:
 ```bash
 docker buildx build \
   --platform linux/amd64,linux/arm64 \
-  --build-arg POSTFIX_VERSION=3.11.7 \
-  --build-arg POSTFIX_SHA256=a2f3242345753448072177fae83c322a403c9263696996406201145dab8e8625 \
-  -t postfix:3.11.7 \
+  --build-arg POSTFIX_VERSION=3.11.8 \
+  --build-arg POSTFIX_SHA256=244bca208c86f678ad0a72ff1f744ec8ef922ccf3310851f6c992ff44bb5b4ff \
+  -t postfix:3.11.8 \
   .
 ```
 
@@ -181,7 +181,7 @@ Recommended Docker Hub setup:
 - create a public repository in your own namespace, for example `<your-namespace>/postfix`
 - create a Docker Hub access token dedicated to CI
 - keep `latest` for the default branch
-- publish release tags in the form `v<postfix-version>-r<revision>`, for example `v3.11.7-r1`
+- publish release tags in the form `v<postfix-version>-r<revision>`, for example `v3.11.8-r1`
 
 ## License
 
@@ -201,7 +201,7 @@ metadata in `/usr/share/doc/postfix-custom/sources/build-sources.tar.gz`.
 Extract them without starting a mail server:
 
 ```sh
-docker run --rm --entrypoint cat chrroessner/postfix:3.11.7-r1 \
+docker run --rm --entrypoint cat chrroessner/postfix:3.11.8-r1 \
   /usr/share/doc/postfix-custom/sources/build-sources.tar.gz > build-sources.tar.gz
 ```
 
@@ -218,8 +218,8 @@ upstream version; image revisions distinguish our releases from upstream.
 
 | Patch | Current image | Upstream status | Purpose |
 | --- | --- | --- | --- |
-| [SASL EXTERNAL / client certificates](patches/postfix-3.11.7-sasl-external-client-cert.patch) | 3.11.7-r1 | Downstream; unchanged from previous 3.11.7 build | Pass verified certificate SAN identity and fingerprint to Dovecot SASL/PfxHTTP; optional full-chain CRLs with TLS resumption disabled. |
-| [Internal origin](patches/postfix-3.11.7-internal-origin-upstream.patch) | 3.11.7-r1 | Backport of Wietse Venema's final implementation in postfix-3.12-20260915 | Expose `{postfix_internal_origin}` as `bounce`, `notify`, `verify`, or absent/empty, using upstream provenance semantics. |
+| [SASL EXTERNAL / client certificates](patches/postfix-3.11.8-sasl-external-client-cert.patch) | 3.11.8-r1 | Downstream; unchanged from previous 3.11.7 build | Pass verified certificate SAN identity and fingerprint to Dovecot SASL/PfxHTTP; optional full-chain CRLs with TLS resumption disabled. |
+| [Internal origin](patches/postfix-3.11.8-internal-origin-upstream.patch) | 3.11.8-r1 | Backport of Wietse Venema's final implementation in postfix-3.12-20260915 | Expose `{postfix_internal_origin}` as `bounce`, `notify`, `verify`, or absent/empty, using upstream provenance semantics. |
 
 The original two downstream DSN-origin patches have been removed. Older
 3.11.7 images (before revision r1) exported `{postfix_dsn_origin}` with
@@ -227,9 +227,9 @@ The original two downstream DSN-origin patches have been removed. Older
 Consumers must migrate together with this image. Pin the revision and digest;
 the floating `3.11.7` tag alone does not identify the macro contract.
 
-Upstream Postfix 3.11.7 itself does **not** include this feature. The final
+Upstream Postfix 3.11.8 itself does **not** include this feature. The final
 implementation was published in the official 3.12 development snapshot on
-2026-09-15. This image keeps the stable 3.11.7 base and backports only that
+2026-09-15. This image keeps the stable 3.11.8 base and backports only that
 feature, preserving its values, behavior and author attribution. See
 [backport provenance](docs/upstream-internal-origin.md) for source identity,
 mechanical adaptations and migration checks.
@@ -446,8 +446,8 @@ the old Postfix image, adapter and configuration together.
 
 ## SASL EXTERNAL with client certificates
 
-The pinned Postfix 3.11.7 source is patched at build time with
-`patches/postfix-3.11.7-sasl-external-client-cert.patch`. The build verifies
+The pinned Postfix 3.11.8 source is patched at build time with
+`patches/postfix-3.11.8-sasl-external-client-cert.patch`. The build verifies
 the patch checksum and refuses to apply this version-specific patch to another
 Postfix release.
 
