@@ -18,3 +18,17 @@ jobs:
         run: docker build -t postfix:review .
       - name: Verify runtime and bundled sources
         run: make test-smoke IMAGE_NAME=postfix TAG=review
+
+  build-arm64:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - name: Verify native arm64 runner
+        run: test "$(uname -m)" = aarch64
+      - uses: actions/checkout@v6
+      - name: Verify patch source contracts
+        run: make test-source
+      - name: Build image and run compiled regression tests
+        run: docker build -t postfix:review .
+      - name: Verify runtime and bundled sources
+        run: make test-smoke IMAGE_NAME=postfix TAG=review

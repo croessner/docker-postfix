@@ -56,6 +56,7 @@ test-smoke:
 	  for map in cdb ldap lmdb memcache mongodb mysql nis pcre pgsql sqlite; do \
 	    grep -qx "$$map" /tmp/postfix-maps; \
 	  done'
+	docker run --rm --network none --hostname review.example.invalid -v "$$(pwd)/tests/check-dynamic-maps.sh:/tmp/check-dynamic-maps.sh:ro" $(IMAGE_NAME):$(TAG) sh /tmp/check-dynamic-maps.sh
 
 compose-cert:
 	mkdir -p $(EXAMPLE_CERT_DIR)
