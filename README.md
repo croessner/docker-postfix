@@ -82,7 +82,7 @@ Current pinned defaults in this repository:
 
 - Postfix `3.11.8`
 - `libtlsrpt` `0.5.0`
-- Alpine `3.24`
+- Alpine `3.25.1`
 
 The running container exposes the usual built-in Postfix table types plus dynamic lookups such as:
 
